@@ -1,0 +1,129 @@
+﻿<Window x:Class="PharmacySales.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Аптека" Height="650" Width="1050"
+        WindowStartupLocation="CenterScreen">
+    <Grid Background="#F5F5F5">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="45*"/>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="0*"/>
+            <ColumnDefinition Width="163*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Background="#2C3E50" Grid.Row="0" Grid.ColumnSpan="4">
+            <Grid Margin="20,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="199*"/>
+                    <ColumnDefinition Width="812*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Grid.ColumnSpan="2">
+                    <TextBlock Text="💊 МЕРЕЖА АПТЕК" 
+                               Foreground="White" FontSize="20" FontWeight="Bold"/>
+                    <Border Background="#34495E" CornerRadius="4" Margin="20,0,0,0" Padding="10,5">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📍 Локація:" Foreground="#BDC3C7" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <ComboBox x:Name="UserPharmacyFilter" Width="220" Height="25" 
+                                      SelectionChanged="UserPharmacyFilter_SelectionChanged"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <Button Content="🚪 Вихід з системи" Click="Logout_Click" 
+                        HorizontalAlignment="Left" VerticalAlignment="Center"
+                        Padding="15,5" Background="#E74C3C" Foreground="White" FontWeight="Bold" Grid.Column="1" Margin="666,0,0,0"/>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="10,10,10,10" Grid.ColumnSpan="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="350"/>
+            </Grid.ColumnDefinitions>
+
+            <GroupBox Header="Каталог товарів мережі" Margin="5" Padding="5">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBlock Text="Пошук: " VerticalAlignment="Center" FontWeight="Bold"/>
+                        <TextBox x:Name="SearchTextBox" Width="150" Height="25" Margin="5,0,15,0" TextChanged="SearchTextBox_TextChanged"/>
+
+                        <TextBlock Text="Категорія: " VerticalAlignment="Center" FontWeight="Bold"/>
+                        <ComboBox x:Name="CategoryFilter" Width="180" Height="25" SelectionChanged="CategoryFilter_SelectionChanged"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="MedicinesGrid" Grid.Row="1" AutoGenerateColumns="False" 
+                              CanUserAddRows="False" IsReadOnly="True" SelectionMode="Single" FontSize="14"
+                              AlternatingRowBackground="#EDF2F4" SelectionChanged="MedicinesGrid_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Назва ліків" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="Категорія" Binding="{Binding Category}" Width="150">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="#2980B9"/>
+                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Ціна" Binding="{Binding Price, StringFormat={}{0:F2} грн}" Width="85"/>
+                            <DataGridTextColumn Header="Залишок" Binding="{Binding Quantity}" Width="70"/>
+                            <DataGridTextColumn Header="Виробник" Binding="{Binding Manufacturer}" Width="100"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                        <Button Content="🔄 Оновити" Width="100" Height="35" Margin="5" Background="#3498DB" Foreground="White" Click="BtnRefresh_Click"/>
+                        <Button Content="➕ Додати в кошик" Width="150" Height="35" Margin="5" Background="#27AE60" Foreground="White" FontWeight="Bold" Click="AddToCart_Click"/>
+                    </StackPanel>
+                </Grid>
+            </GroupBox>
+
+            <GroupBox Header="Ваш кошик" Grid.Column="1" Margin="5" Padding="5">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+                        <TextBlock x:Name="TotalSumLabel" Text="Разом: 0.00 грн" FontSize="18" FontWeight="Bold" Margin="0,0,0,10"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Button Content="🗑 Очистити" Grid.Column="0" Height="40" Margin="0,0,5,0" Click="ClearCart_Click"/>
+                            <Button Content="✅ КУПИТИ" Grid.Column="1" Height="40" Margin="5,0,0,0" Background="#2ECC71" Foreground="White" FontWeight="Bold" Click="FinalPurchase_Click"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <ListBox x:Name="CartListBox" FontSize="14" HorizontalContentAlignment="Stretch">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="{Binding Name}" FontWeight="Bold"/>
+                                        <TextBlock Text="{Binding Price, StringFormat={}{0:F2} грн/шт}" FontSize="11" Foreground="Gray"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                        <Button Content="-" Width="25" Click="BtnDecreaseCart_Click" Tag="{Binding}"/>
+                                        <TextBlock Text="{Binding Quantity}" Margin="10,0" VerticalAlignment="Center" FontWeight="Bold"/>
+                                        <Button Content="+" Width="25" Click="BtnIncreaseCart_Click" Tag="{Binding}"/>
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </GroupBox>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,75 @@
+﻿<Window x:Class="PharmacySales.AdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Панель Адміністратора (Мережа)" Height="650" Width="1100" WindowStartupLocation="CenterScreen">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock Text="Керування мережею аптек" FontSize="24" FontWeight="Bold" VerticalAlignment="Center"/>
+            <Button Content="🚪 Вихід" HorizontalAlignment="Right" Padding="15,7" Background="#7F8C8D" Foreground="White" Click="Logout_Click" Cursor="Hand"/>
+        </DockPanel>
+
+        <Border Grid.Row="1" Background="#ECF0F1" CornerRadius="5" Padding="15,10" Margin="0,0,0,15">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="📍 Локація:" VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,10,0" FontSize="14"/>
+                <ComboBox x:Name="PharmacyFilterCombo" Width="300" Height="30" FontSize="14" 
+                          VerticalContentAlignment="Center" SelectionChanged="PharmacyFilterCombo_SelectionChanged"/>
+                <TextBlock Text="* відображення товарів по всій мережі або конкретній точці" 
+                           VerticalAlignment="Center" Margin="15,0,0,0" Foreground="#7F8C8D" FontStyle="Italic"/>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="260"/>
+            </Grid.ColumnDefinitions>
+
+            <GroupBox Header="Складські залишки" Grid.Column="0" Margin="0,0,5,0" FontSize="14">
+                <DataGrid x:Name="AdminMedicinesGrid" AutoGenerateColumns="False" IsReadOnly="True" 
+                          FontSize="14" SelectionMode="Single" AlternatingRowBackground="#F9F9F9" GridLinesVisibility="None">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Назва" Binding="{Binding Name}" Width="100"/>
+                        <DataGridTextColumn Header="Ціна" Binding="{Binding Price, StringFormat={}{0:F2} грн}" Width="100"/>
+                        <DataGridTextColumn Header="Кількість" Binding="{Binding Quantity}" Width="80"/>
+                        <DataGridTextColumn Header="Категорія" Binding="{Binding Category}" Width="120"/>
+                        <DataGridTextColumn Header="Виробник" Binding="{Binding Manufacturer}" Width="120"/>
+                        <DataGridTextColumn Header="Аптека" Binding="{Binding PharmacyName}" Width="*">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                    <Setter Property="Foreground" Value="#2980B9"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </GroupBox>
+
+            <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                <Border Background="#F7F9F9" Padding="10" CornerRadius="5">
+                    <StackPanel>
+                        <TextBlock Text="Дії з товарами" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,15" HorizontalAlignment="Center"/>
+
+                        <Button Content="➕ Додати новий товар" Height="50" Margin="0,5" Background="green" Foreground="White" FontWeight="Bold" Click="AddMedicine_Click"/>
+                        <Button Content="📝 Редагувати / Поповнити" Height="50" Margin="0,5" Background="Yellow" FontWeight="Bold" Click="EditMedicine_Click"/>
+                        <Button Content="🗑 Видалити обране" Height="50" Margin="0,5" Background="red" Foreground="White" Click="BtnDelete_Click"/>
+
+                        <Separator Margin="0,15"/>
+
+                        <Button Content="📂 Категорії" Height="35" Margin="0,3" Click="AddCat_Click" Background="#34495E" Foreground="White"/>
+                        <Button Content="🏭 Виробники" Height="35" Margin="0,3" Click="AddMan_Click" Background="#34495E" Foreground="White"/>
+                        <Button Content="🏥 Додати аптеку" Height="35" Margin="0,3" Click="AddPharmacy_Click" Background="green" Foreground="White"/>
+                        <Button Content="❌ Видалити аптеку" Height="35" Margin="0,3" Click="DeletePharmacy_Click" Background="red" Foreground="White"/>
+                        <Button Content="🔄 Оновити дані" Height="45" Margin="0,15,0,0" Click="Refresh_Click" Background="blue" Foreground="White" FontWeight="Bold"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

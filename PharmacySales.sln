@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36511.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PharmacySales", "PharmacySales\PharmacySales.csproj", "{EA197042-C4F1-48ED-977E-9E5A668103A6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PharmacyServer", "PharmacyServer\PharmacyServer.csproj", "{1CD5D126-05E3-4B68-89AE-1B7B35D6C901}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{EA197042-C4F1-48ED-977E-9E5A668103A6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EA197042-C4F1-48ED-977E-9E5A668103A6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EA197042-C4F1-48ED-977E-9E5A668103A6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EA197042-C4F1-48ED-977E-9E5A668103A6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1CD5D126-05E3-4B68-89AE-1B7B35D6C901}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1CD5D126-05E3-4B68-89AE-1B7B35D6C901}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1CD5D126-05E3-4B68-89AE-1B7B35D6C901}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1CD5D126-05E3-4B68-89AE-1B7B35D6C901}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {EEF8D2F2-72D1-4090-B886-0000C6AD4995}
+	EndGlobalSection
+EndGlobal
